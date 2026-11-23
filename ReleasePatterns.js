@@ -47,7 +47,7 @@ const patterns =
 	// Basic title pattern
 	REGEX_TITLE : regexTitle,
 	// Good for Ebooks
-	REGEX_TITLE_EBOOK : '/^' + regexTitle + '[._(-]+(?:%year%|%language%|%flags%|%format%|%regex_date%|%regex_date_monthname%|ebook})[._)-]/i', // ungreedy
+	REGEX_TITLE_EBOOK : '/^' + regexTitle + '[._(-]+(?:%year%|%language%|%flags%|%format%|%regex_date%|%regex_date_monthname%|ebook)[._)-]/i', // ungreedy
 	// Good for Fonts
 	REGEX_TITLE_FONT : '/^' + regexTitle + '-/i',
 	// Good for Movies
@@ -129,12 +129,12 @@ const patterns =
 		'CD EP': '\\d*cd.?ep',
 		'CD Single': [ 'cds', '(?:cd[._-]?)single' ], // CD Single
 		'Comedy Central': 'CC', // (P2P)
-		'Console Disc': [ 'xbox.*dvd[[:alnum:]]*', 'dvd[[:alnum:]]*.*xbox', 'cd.*xbox', 'pscd[[:alnum:]]*', 'PS2(?:.?d[vw]d[[:alnum:]]*|.?cd|.?rip)?', 'ps3.?bd[[:alnum:]]*', '(?:blue?ray).*ps3', 'xbox360.?dvd[[:alnum:]]*', 'Wii[iu]?(.?dvd[[:alnum:]]*)' ],
+		'Console Disc': [ 'xbox.*dvd[a-z0-9]*', 'dvd[a-z0-9]*.*xbox', 'cd.*xbox', 'pscd[a-z0-9]*', 'PS2(?:.?d[vw]d[a-z0-9]*|.?cd|.?rip)?', 'ps3.?bd[a-z0-9]*', '(?:blue?ray).*ps3', 'xbox360.?dvd[a-z0-9]*', 'Wii[iu]?(.?dvd[a-z0-9]*)' ],
 		'Crave': 'CRAV', // (P2P)
 		'Crunchyroll': 'CR', // (P2P)
 		'DAB': 'dab', // Digital Audio Broadcast
 		'DC Universe': 'DCU', // (P2P)
-		'DD': 'dd(?![._-]?\d)', // Digital Download
+		'DD': 'dd(?![._-]?\\d)', // Digital Download
 		'DDC': 'ddc', // Downloadable/Direct Digital Content
 		'DAT Tape': '\\d*DAT', // Digital Audio Tape (after ddc, rare case)
 		'Disney Plus': [ 'DP', 'DSNP' ], // (P2P)
@@ -331,7 +331,7 @@ const patterns =
 		'9.1': [ 'd+9[._-]?1', '\\w*(?<!v[._-]?)9[._-]1' ],
 		// Misc
 		'Dual Audio': '(Dual[._-]|2)Audio',
-		'Tripple Audio': '(Tri|3)Audio'
+		'Triple Audio': '(Tri|3)Audio'
 	},
 
 	// Game Console patterns
@@ -356,8 +356,8 @@ const patterns =
 		'NEC PC Engine': 'PCECD',
 		'Nokia N-Gage': '(?:nokia[._-])?n.?gage(?:[._-]qd)?',
 		'Playstation': 'PS[X1]?(cd)?',
-		'Playstation 2': '(?:jap|\\d)?PS2(?:.?[ed][vw]dr?[[:alnum:]]*|.?cd[[:alnum:]]*|.?rip|.?hdd)?',
-		'Playstation 3': 'PS3(?:.?bd[[:alnum:]]*)?',
+		'Playstation 2': '(?:jap|\\d)?PS2(?:.?[ed][vw]dr?[a-z0-9]*|.?cd[a-z0-9]*|.?rip|.?hdd)?',
+		'Playstation 3': 'PS3(?:.?bd[a-z0-9]*)?',
 		'Playstation 4': 'PS4',
 		'Playstation 5': 'PS5',
 		'Playstation Portable': 'PSP',
@@ -537,7 +537,7 @@ const patterns =
 		'OAR': 'OAR', // Original Aspect Ratio
 		'OVA': 'O[AV]+\\d*', // Original Video Anime/Original Anime Video
 		'OAD': 'OAD', // Original Anime DVD
-		'ONA': 'OMA', // Original Net Animation
+		'ONA': 'ONA', // Original Net Animation
 		'OEM': 'OEM', // Original equipment manufacturer
 		'OST': 'OST', // Music - Original Soundtrack
 		//'PACK': 'PACK',
@@ -565,13 +565,14 @@ const patterns =
 		'Retail': 'RETAIL',
 		'Ringtone': 'rtones?',
 		'Samplefix': 'SAMPLE.?FIX',
-		'Scrubbed': 'scrubbed', // "scrubbing" refers to removing garbage or empty data from a game dump'SDR': 'SDR',
+		'Scrubbed': 'scrubbed', // "scrubbing" refers to removing garbage or empty data from a game dump
+		'SDR': 'SDR',
 		'Serial': 'SERIAL(?!.Killer)?', // Software
 		'SFVFix': 'SFV.?FIX',
 		'SH3': 'SH3', // Software (SH3 CPU)
 		'Sizefix': 'Size.?fixed?',
 		'Soundfix': 'SOUNDFIX',
-		'Special Edition': [ 'SE(?!.\d*)', 'SPECIAL.EXTENDED.EDITION' ],
+		'Special Edition': [ 'SE(?!.\\d*)', 'SPECIAL.EXTENDED.EDITION' ],
 		'STV': 'STV', // Straight To Video (never released in theaters)
 		// https://ccm.net/sound-image/tv-video/2227-what-is-vostfr/
 		'Subbed': [ '[a-zA-Z]*SUB(?:BED|S)?', '(?:vo.?|fan.?)?SUB(?!pack)[._-]?\\w+', '(c|custom).SUB(?:BED|s)', '(ST.?|VOS.?|VO.?ST.?)(FR[EA]?)?' ],
@@ -627,14 +628,14 @@ const patterns =
 	SPORTS : [
 		// Football
 		'a-league',			// Australia
-		'Allsvenskan\.(U\\d+\\.)?\\d{4}', // Sweden
+		'Allsvenskan\\.(U\\d+\\.)?\\d{4}', // Sweden
 		'Premier.?League',	// England (also Darts)
 		'La.?Liga.(santander.)?\\d{2,4}',	// Spain
 		'Joan.Gamper.Trophy',				// Spain (Barcelona)
 		'Copa.del.rey',						// Spain Cup
 		'Supercopa',						// Spain
 		'(?:fussball.\\d.|\\d.)?Bundesliga\\.\\d{4}',	// Germany
-		'Fussball.Laenderspiel.\d+', // German international friendly
+		'Fussball.Laenderspiel.\\d+', // German international friendly
 		'Fussball.dfl.supercup', 	// German international friendly
 		'dfb.pokal.\\d{4}',			// Germany Cup
 		'Eredivisie',		// Netherlands
@@ -645,7 +646,7 @@ const patterns =
 		'Suppercoppa',		// Italy
 		'FA.?Cup',			// England
 		'(?:fussball.)?EPL',					// England
-		'EFL\d?.(?:\d{1,4}|cup|championship)',	// England
+		'EFL\\d?.(?:\\d{1,4}|cup|championship)',	// England
 		'B?WSL',			// England women
 		'Arnold.Clark.Cup', // England women
 		'SPFL',				// Scottish
@@ -671,7 +672,7 @@ const patterns =
 		'match.of.the.day', 'pre.season.friendly',	// Misc football
 		// Racing
 		'Formul[ae].?[1234E].\\d{4}', 'Formel.?[1234E].\\d{4}', '(?:british.)?F\\d.\\d{4}.Grosser',
-		'Superleague.Formula', 'Nascar.(?:cup|truck|xfinity|monster|raceday|camping|america|sprint|nextel|busch|\\d{4})', '(?:ntt.)?Indycar\.(series|racing|\\d{4})',
+		'Superleague.Formula', 'Nascar.(?:cup|truck|xfinity|monster|raceday|camping|america|sprint|nextel|busch|\\d{4})', '(?:ntt.)?Indycar\\.(series|racing|\\d{4})',
 		'DTM.(\\d{2,4}|spa|lauszitzring|gp\\d+|\\d+.lauf)', // Deutsche Tourenwagen Masters
 		'DTC.\\d{4}', // Danish Touringcar Championship
 		'[ew]rc[._-](?:\\d{4})',
@@ -723,7 +724,7 @@ const patterns =
 		// Tennis
 		'wimbledon.(?:tennis.)?\\d{4}', 'us.open.\\d{4}', '([aw]tp.|wta.)french.open(?:.tennis)?.\\d{4}', 'australian.open', 'WTA.\\d{4}',
 		// Pool
-		'[[:alnum:]]+.open.pool.championship.\\d{4}',
+		'[a-z0-9]+.open.pool.championship.\\d{4}',
 		'world.pool.masters',
 		'mosconi.cup',
 		// MISC

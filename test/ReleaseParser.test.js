@@ -798,4 +798,40 @@ describe( 'ReleaseParser', function()
 			'Artist: T / Title: Pain ft. Kehlani-I Like Dat (Jimmy Kimmel Live 2021-06-09) / Group: SRPx / Year: 2021 / Date: 09.06.2021 / Source: DDC / Format: x264 / Resolution: 720p / Type: MusicVideo'
 		)
 	})
+
+	// Regression tests for bug fixes
+	it( 'Regression #1 - Does not pollute or override String.prototype', () =>
+	{
+		assert.equal( '\t  hello \n'.trim(), 'hello' )
+		assert.equal( typeof String.prototype.toRegExp, 'undefined' )
+		assert.equal( typeof String.prototype.isNumeric, 'undefined' )
+		assert.equal( typeof String.prototype.capitalizeWords, 'undefined' )
+		assert.equal( typeof String.prototype.capitalizeWord, 'undefined' )
+	})
+
+	it( 'Regression #2 - parseCountry only applies to TV releases', () =>
+	{
+		const app = ReleaseParser( 'My.App.UK.v1.2.3.Win64-GRP', 'APPS' ).data
+		assert.equal( app.type, 'App' )
+		assert.equal( app.country, null )
+		assert.equal( app.title, 'My App UK' )
+	})
+
+	it( 'Regression #3 - ONA flag is properly recognized', () =>
+	{
+		const anime = ReleaseParser( 'Some.Anime.ONA.1080p.x264-GRP', 'ANIME' ).data
+		assert.ok( anime.flags && anime.flags.includes( 'ONA' ) )
+	})
+
+	it( 'Regression #4 - SDR flag is properly recognized', () =>
+	{
+		const movie = ReleaseParser( 'Some.Movie.2024.2160p.SDR.WEB-DL-GRP', 'X265' ).data
+		assert.ok( movie.flags && movie.flags.includes( 'SDR' ) )
+	})
+
+	it( 'Regression #5 - Vinyl source renders Album label in toString()', () =>
+	{
+		const music = ReleaseParser( 'Artist-My_Record-VINYL-2024-GRP', 'MP3' ).toString()
+		assert.ok( music.includes( 'Album: My Record' ) )
+	})
 })
