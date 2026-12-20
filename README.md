@@ -1,128 +1,119 @@
-# __Scene Release Parser__
+<div align="center">
 
-![Made with JavaScript](https://img.shields.io/static/v1?label&message=JavaScript&color=f0db4f&logo=javascript&logoColor=323330)
-![npm package version: v1.5.1](https://img.shields.io/npm/v/release-parser?color=CC3534&logo=npm)
-![Minified npm package size: 16.2 Kb](https://img.shields.io/bundlephobia/minzip/release-parser?color=CC3534&logo=npm)
+# scene-release-parser
 
-## __A library for parsing scene release names into simpler, reusable data.__
+**JavaScript (ESM) library & CLI for parsing scene release names into structured metadata**
 
-_Like it? I'd appreciate the support :)_
+[![JavaScript](https://img.shields.io/badge/JavaScript-ESM-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![TypeScript](https://img.shields.io/badge/TypeScript-Declarations%20Included-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](index.d.ts)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/Emellane/scene-release-parser?style=for-the-badge&color=1e293b)](https://github.com/Emellane/scene-release-parser/stargazers)
 
-[![Watch on Twitch](https://img.shields.io/static/v1?label=Watch%20on&message=Twitch&color=bf94ff&logo=twitch&logoColor=fff)](https://propz.de/twitch/)
-[![Sub on YouTube](https://img.shields.io/static/v1?label=Sub%20on&message=YouTube&color=ff0000&logo=youtube&logoColor=fff)](https://propz.de/youtube/)
-[![Join on Discord](https://img.shields.io/static/v1?label=Join%20on&message=Discord&color=7289da&logo=discord&logoColor=fff)](https://propz.de/discord/)
-[![Donate on Ko-Fi](https://img.shields.io/static/v1?label=Donate%20on&message=Ko-Fi&color=ff5f5f&logo=kofi&logoColor=fff)](https://propz.de/kofi/)
+</div>
 
-### __Description__
+---
 
-This library parses scene release names and splits the data into smaller, simpler, human readable and therefore more reusable data.
+## Table of Contents
 
-The applied rules are mostly based on studying the [existing collection of Scene rules](https://scenerules.org/) and other release examples from a PreDB, since a lot of releases are not named correctly (specially older ones).
+- [Overview](#overview)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [Installation & Usage](#installation--usage)
+- [CLI Usage](#cli-usage)
+- [Tests](#tests)
+- [Changelog & Upstream](#changelog--upstream)
+- [License](#license)
 
-The approach was to implement an algorithm that can really parse a variety of scene releases from all decades. The main test file covers some more complex names.
+---
 
+## Overview
 
-### __Instructions__
+**scene-release-parser** (`release-parser` `v1.5.3`) parses scene release strings (Movies, TV Shows, Games, Music, Apps, Books) into clean, structured JSON objects. This repository is a **patched fork** of [`pr0pz/scene-release-parser`](https://github.com/pr0pz/scene-release-parser) fixing an unhandled `undefined` variable in `v1.5.3`.
 
-I suppose you already know some JavaScript and [Node](https://nodejs.org/en/) is already installed on your computer. The next steps are:
+---
 
-› Install the library via npm ___OR___ download the [latest release](https://github.com/pr0pz/scene-release-parser/releases/latest);
+## Features
 
-```sh
-$ npm install release-parser
+- **Multi-Section Scene Parsing** — Extracts `title`, `titleExtra`, `group`, `year`, `date`, `season`, `episode`, `disc`, `flags`, `source`, `format`, `resolution`, `audio`, `language`, `country`, and `type`.
+- **Zero Runtime Dependencies** — Pure ES Module JavaScript (`"type": "module"`).
+- **TypeScript Support** — Includes type definitions in `index.d.ts`.
+- **Built-in CLI** — Exposes `release-parser` binary via `cli.js`.
+
+---
+
+## Tech Stack
+
+| Component | Details (verified in `package.json`) |
+| :--- | :--- |
+| **Runtime** | Node.js (ES Modules, `"type": "module"`) |
+| **Core Files** | `ReleaseParser.js`, `ReleasePatterns.js`, `cli.js`, `index.d.ts` |
+| **Dev & Testing** | `mocha` (`^11.7.4`), `nodemon` (`^3.1.10`) |
+
+---
+
+## Project Structure
+
+```text
+├── ReleaseParser.js              # Core release parsing engine
+├── ReleasePatterns.js            # Scene regex patterns & section rules
+├── cli.js                        # CLI entrypoint (release-parser)
+├── index.d.ts                    # TypeScript declarations
+├── changelog.txt                 # Version history up to v1.5.3
+└── test/
+    ├── ReleaseParser.test.js     # Mocha test suite
+    └── ParserTest.js             # Development playground / watch script
 ```
 
-› Import the library into your project;\
-› Use the function ReleaseParser and pass the release name and (optionally) the release section (for better type parsing);\
-› The function will return an object with all the successfully parsed informations.
+---
 
-__Example:__
+## Installation & Usage
+
+### Install from GitHub
+
+```bash
+npm install git+https://github.com/Emellane/scene-release-parser.git
+```
+
+### JavaScript / TypeScript Example
 
 ```js
-import ReleaseParser from 'release-parser'
+import ReleaseParser from 'release-parser';
 
-const release = ReleaseParser( '24.S02E02.9.00.Uhr.bis.10.00.Uhr.German.DL.TV.Dubbed.DVDRip.SVCD.READ.NFO-c0nFuSed', 'tv' )
+const release = ReleaseParser(
+  '24.S02E02.9.00.Uhr.bis.10.00.Uhr.German.DL.TV.Dubbed.DVDRip.SVCD.READ.NFO-c0nFuSed',
+  'tv'
+);
 
-=> {
-    release: '24.S02E02.9.00.Uhr.bis.10.00.Uhr.German.DL.TV.Dubbed.DVDRip.SVCD.READ.NFO-c0nFuSed',
-    title: '24',
-    titleExtra: '9 00 Uhr bis 10 00 Uhr',
-    group: 'c0nFuSed',
-    year: null,
-    date: null,
-    season: 2,
-    episode: 2,
-    disc: null,
-    flags: [ 'READNFO', 'TV Dubbed' ],
-    source: 'DVDRip',
-    format: 'SVCD',
-    resolution: null,
-    audio: null,
-    device: null,
-    os: null,
-    version: null,
-    language: { de: 'German' },
-    type: 'TV'
-}
+console.log(release);
 ```
 
+---
 
-### __CLI__
+## CLI Usage
 
-You're also able to use the script via the command line.
-
-› For that, you'll nee to install the script globally;
-```sh
-$ npm install -g release-parser
+```bash
+node cli.js "Movie.Title.2024.1080p.WEB.H264-GROUP"
 ```
 
-› Just pass the release name as first argument after calling the script with 'release-parser'.\
-› If you get errors, try enclosing the release name in parenthesis: "Artist--Title-(Bla)-2000-Group". Some shells have issues with some characters (like brackets).
+---
 
-__Example:__
-```sh
-$ release-parser 24.S02E02.9.00.Uhr.bis.10.00.Uhr.German.DL.TV.Dubbed.DVDRip.SVCD.READ.NFO-c0nFuSed
+## Tests
 
-    => {
-        release: '24.S02E02.9.00.Uhr.bis.10.00.Uhr.German.DL.TV.Dubbed.DVDRip.SVCD.READ.NFO-c0nFuSed',
-        title: '24',
-        titleExtra: '9 00 Uhr bis 10 00 Uhr',
-        group: 'c0nFuSed',
-        year: null,
-        date: null,
-        season: 2,
-        episode: 2,
-        disc: null,
-        flags: [ 'READNFO', 'TV Dubbed' ],
-        source: 'DVDRip',
-        format: 'SVCD',
-        resolution: null,
-        audio: null,
-        device: null,
-        os: null,
-        version: null,
-        language: { de: 'German' },
-        type: 'TV'
-    }
+```bash
+npm test    # Runs mocha test/ReleaseParser.test.js
+npm start   # Runs nodemon test/ParserTest.js
 ```
 
-That's it!
+---
 
-### __Found any Bugs?__
+## Changelog & Upstream
 
-If you find any bugs/errors, feel free to [post an issue](https://github.com/pr0pz/scene-release-parser/issues).
+- **Upstream:** [`pr0pz/scene-release-parser`](https://github.com/pr0pz/scene-release-parser) by Wellington Estevo (`info@propz.de`).
+- **v1.5.3 Patch (in `changelog.txt`):** Fixed unhandled `undefined` variable.
 
-### __Similar projects and inspirations__
-- [pr0pz/scene-release-parser-php](https://github.com/pr0pz/scene-release-parser-php) - Identical to this project but in PHP
-- [matiassingers/scene-release](https://github.com/matiassingers/scene-release) (JavaScript)
-- [thcolin/scene-release-parser-php](https://github.com/thcolin/scene-release-parser-php) (PHP)
-- [majestixx/scene-release-parser-php-lib](https://github.com/majestixx/scene-release-parser-php-lib) (PHP)
+---
 
+## License
 
-### __License__
-
-![License: MIT](https://img.shields.io/npm/l/release-parser)
-
-_That's it!_
-
-___Be excellent to each other. And, Party on, dudes!___
+Distributed under the **MIT License** — see `package.json` and `LICENSE` (if present in upstream).
